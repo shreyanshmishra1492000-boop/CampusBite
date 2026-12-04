@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("campusbite-theme") === "dark" ? "dark" : "light";
+    </script>
+    <title>Restaurants - CampusBite</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <main class="container home-container">
+        <aside class="filter-sidebar" id="filter-sidebar" aria-label="Restaurant filters">
+            <button class="filter-mobile-toggle" id="filter-toggle" type="button" aria-expanded="false">
+                <span>Search & Filters</span>
+                <span aria-hidden="true">⌄</span>
+            </button>
+            <div class="filter-panel" id="filter-panel">
+                <label class="search-box" for="restaurant-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="restaurant-search" type="search" placeholder="Search restaurants or dishes..." autocomplete="off">
+                </label>
+
+                <details open>
+                    <summary>Meal Type</summary>
+                    <div class="filter-options">
+                        <label><input type="checkbox" name="meal" value="Breakfast"> <span>Breakfast</span></label>
+                        <label><input type="checkbox" name="meal" value="Lunch"> <span>Lunch</span></label>
+                        <label><input type="checkbox" name="meal" value="Snacks"> <span>Snacks</span></label>
+                        <label><input type="checkbox" name="meal" value="Dinner"> <span>Dinner</span></label>
+                    </div>
+                </details>
+
+                <details open>
+                    <summary>Dietary</summary>
+                    <div class="filter-options">
+                        <label><input type="checkbox" name="dietary" value="Pure Veg"> <span>Pure Veg</span></label>
+                        <label><input type="checkbox" name="dietary" value="Quick Bites"> <span>Quick Bites</span></label>
+                        <label><input type="checkbox" name="dietary" value="Student Combos"> <span>Student Combos</span></label>
+                    </div>
+                </details>
+            </div>
+        </aside>
+
+        <div class="home-feed">
+            <section class="hero">
+                <div class="hero-copy">
+                    <span class="hero-kicker">Campus favourites, delivered</span>
+                    <h1>Craving Something<br>Delicious on Campus?</h1>
+                    <p>Fresh meals from your favourite campus spots, straight to your hostel or classroom.</p>
+                    <div class="hero-tags" aria-label="CampusBite benefits">
+                        <span>Fast Hostel Delivery</span>
+                        <span>Student Deals</span>
+                        <span>Freshly Prepared</span>
+                    </div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <span class="hero-bowl">🍜</span>
+                    <span class="hero-bite">✦</span>
+                </div>
+            </section>
+            <div id="msg" class="msg"></div>
+            <div id="restaurants"></div>
+        </div>
+    </main>
+    <script type="module" src="js/pages/index.js"></script>
+</body>
+</html>
