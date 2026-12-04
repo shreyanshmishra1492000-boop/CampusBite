@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("campusbite-theme") === "dark" ? "dark" : "light";
+    </script>
+    <title>My Orders - CampusBite</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <main class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1>My Orders</h1>
+                <p class="muted">Track your campus deliveries, manage placed orders, or leave feedback.</p>
+            </div>
+            <button id="ai-insights-btn" class="btn">Generate AI Order Insights</button>
+        </div>
+
+        <div id="ai-box" class="card ai-card" style="display: none;"></div>
+        <div id="msg" class="msg"></div>
+        <div id="orders-list"></div>
+    </main>
+    <script type="module" src="js/pages/customer.js"></script>
+</body>
+</html>
