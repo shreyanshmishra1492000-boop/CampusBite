@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("campusbite-theme") === "dark" ? "dark" : "light";
+    </script>
+    <title>Manage Menu - CampusBite</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <main class="container">
+        <a href="owner.html" class="back-link">&larr; Back to Owner Dashboard</a>
+        <h1>Manage Restaurant Menus</h1>
+        <p class="muted">Add new dishes or toggle stock availability for your restaurants.</p>
+
+        <div id="msg" class="msg"></div>
+
+        <form id="add-dish-form" class="card form-card">
+            <h3>Add New Dish</h3>
+            <div class="inline-row">
+                <select id="dish-restaurant" required></select>
+                <input type="text" id="dish-name" placeholder="Dish Name (e.g., Paneer Wrap)" required>
+                <input type="number" id="dish-price" placeholder="Price (₹)" min="1" required>
+            </div>
+            <div class="form-group" style="margin-top: 12px;">
+                <input type="text" id="dish-desc" placeholder="Short description of the dish" required>
+            </div>
+            <button type="submit" class="btn">Add Dish to Menu</button>
+        </form>
+
+        <h2>Existing Dishes</h2>
+        <div id="owner-menu-list" class="grid"></div>
+    </main>
+    <script type="module" src="js/pages/owner-menu.js"></script>
+</body>
+</html>

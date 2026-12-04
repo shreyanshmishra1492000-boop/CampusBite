@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("campusbite-theme") === "dark" ? "dark" : "light";
+    </script>
+    <title>Owner Dashboard - CampusBite</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <main class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Restaurant Owner Dashboard</h1>
+                <p class="muted">Process incoming orders, assign delivery partners, and handle return requests.</p>
+            </div>
+            <a href="owner-menu.html" class="btn">Manage Menus</a>
+        </div>
+
+        <div id="msg" class="msg"></div>
+        <div id="owner-orders"></div>
+    </main>
+    <script type="module" src="js/pages/owner.js"></script>
+</body>
+</html>
