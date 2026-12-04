@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("campusbite-theme") === "dark" ? "dark" : "light";
+    </script>
+    <title>Login - CampusBite</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <main class="container">
+        <div class="auth-wrapper">
+            <h2>Login to CampusBite</h2>
+            <div id="msg" class="msg"></div>
+
+            <form id="login-form" class="card form-card">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@campusbite.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn">Login</button>
+                    <a href="register.html" class="btn btn-secondary">Register</a>
+                </div>
+            </form>
+
+            <div class="card form-card demo-box">
+                <h3>Demo Accounts</h3>
+                <p class="muted">Password for all: <strong>password@12345</strong></p>
+                <ul>
+                    <li><strong>Customer:</strong> customer@campusbite.com</li>
+                    <li><strong>Owner:</strong> owner@campusbite.com</li>
+                    <li><strong>Delivery:</strong> delivery@campusbite.com</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>
