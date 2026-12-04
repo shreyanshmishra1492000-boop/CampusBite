@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("campusbite-theme") === "dark" ? "dark" : "light";
+    </script>
+    <title>Menu - CampusBite</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <main class="container menu-container">
+        <a href="index.html" class="back-link">&larr; Back to Restaurants</a>
+        <div id="restaurant-header" class="menu-header"></div>
+        <div id="msg" class="msg"></div>
+        <section class="menu-section" aria-labelledby="menu-heading">
+            <div class="menu-section-heading">
+                <div>
+                    <span class="section-kicker">Today’s selection</span>
+                    <h2 id="menu-heading">Menu Items</h2>
+                </div>
+                <span class="menu-count" id="menu-count"></span>
+            </div>
+            <div id="menu-list" class="menu-grid"></div>
+        </section>
+    </main>
+    <script type="module" src="js/pages/menu.js"></script>
+</body>
+</html>
