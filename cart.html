@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("campusbite-theme") === "dark" ? "dark" : "light";
+    </script>
+    <title>Your Cart - CampusBite</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav id="navbar"></nav>
+    <main class="container">
+        <a href="index.html" class="back-link">&larr; Continue Browsing</a>
+        <h1>Your Cart &amp; Checkout</h1>
+        <div id="msg" class="msg"></div>
+        <div id="cart-container"></div>
+    </main>
+    <script type="module" src="js/pages/cart.js"></script>
+</body>
+</html>
