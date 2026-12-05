@@ -1,20 +1,40 @@
 import { escapeHtml } from "./helper.js";
-import { data } from "./data.js";
 import { getCartCount } from "./cart.js";
 
-export function login(user) {
-    localStorage.setItem("userId", user.id);
-    localStorage.setItem("role", user.role);
+export function normalizeRole(role) {
+    return typeof role === "string" ? role.toLowerCase() : "";
+}
+
+export function login(accessToken, user) {
+    const profile = {
+        ...user,
+        id: user.id ?? user.user_id,
+        role: normalizeRole(user.role),
+    };
+
+    localStorage.setItem("access_token", accessToken);
+    localStorage.setItem("user", JSON.stringify(profile));
+    localStorage.setItem("userId", profile.id);
+    localStorage.setItem("role", profile.role);
 }
 
 export function getCurrentUser() {
-    const id = Number(localStorage.getItem("userId"));
-    return data.users.find((u) => u.id === id) || null;
+    const storedUser = localStorage.getItem("user");
+    if (!storedUser) return null;
+
+    try {
+        const user = JSON.parse(storedUser);
+        if (!user || typeof user !== "object" || !user.id || !user.role) return null;
+        return { ...user, role: normalizeRole(user.role) };
+    } catch {
+        return null;
+    }
 }
 
 export function dashboardFor(role) {
-    if (role === "owner") return "owner.html";
-    if (role === "delivery") return "delivery.html";
+    const normalizedRole = normalizeRole(role);
+    if (normalizedRole === "owner") return "owner.html";
+    if (normalizedRole === "delivery") return "delivery.html";
     return "customer.html";
 }
 
@@ -46,6 +66,8 @@ export function applyTheme(theme) {
 }
 
 export function logout() {
+    localStorage.removeItem("access_token");
+    localStorage.removeItem("user");
     localStorage.removeItem("userId");
     localStorage.removeItem("role");
     location.href = "index.html";
@@ -67,7 +89,7 @@ export function renderNavbar() {
         } else if (user.role === "delivery") {
             links += `<a href="delivery.html">Deliveries</a>`;
         }
-        links += `<span class="muted">Hi, ${escapeHtml(user.full_name)} (${user.role})</span>
+        links += `<span class="muted">Hi, ${escapeHtml(user.full_name || user.email || "there")} (${user.role})</span>
         <button class="btn btn-secondary" id="logout-btn">Logout</button>`;
     }
 
