@@ -22,7 +22,15 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="CampusBite API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=list(
+        dict.fromkeys(
+            [
+                *settings.cors_origins,
+                "https://campus-bite-backend-sigma.vercel.app",
+                "http://127.0.0.1:5500",
+            ]
+        )
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
