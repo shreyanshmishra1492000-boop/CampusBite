@@ -4,8 +4,9 @@ from sqlalchemy.orm import Session
 
 from app.core.security import create_access_token, hash_password, verify_password
 from app.db.session import get_db
+from app.models.restaurant import Restaurant
 from app.models.user import User
-from app.schemas.user import LoginRequest, RegisterRequest, TokenResponse
+from app.schemas.user import LoginRequest, RegisterRequest, TokenResponse, UserResponse
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -21,12 +22,24 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)):
         role=payload.role,
     )
     db.add(user)
+    db.flush()
+    if payload.role.value == "OWNER":
+        restaurant = Restaurant(
+            name=payload.restaurant_name,
+            address_text=payload.restaurant_address,
+            is_active=True,
+            owner_user_id=user.id,
+        )
+        db.add(restaurant)
+        db.flush()
+        user.restaurant_id = restaurant.id
     db.commit()
     db.refresh(user)
     return TokenResponse(
         access_token=create_access_token(str(user.id), user.role.value),
         role=user.role,
         user_id=user.id,
+        user=UserResponse.model_validate(user, from_attributes=True),
     )
 
 
@@ -39,4 +52,5 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
         access_token=create_access_token(str(user.id), user.role.value),
         role=user.role,
         user_id=user.id,
+        user=UserResponse.model_validate(user, from_attributes=True),
     )

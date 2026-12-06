@@ -1,3 +1,4 @@
+import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,17 +33,26 @@ def get_settings() -> Settings:
     if not jwt_secret:
         raise RuntimeError("JWT_SECRET is required")
 
+    cors_origins_value = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost,http://127.0.0.1",
+    )
+    try:
+        parsed_cors_origins = json.loads(cors_origins_value)
+    except json.JSONDecodeError:
+        parsed_cors_origins = cors_origins_value.split(",")
+
+    if not isinstance(parsed_cors_origins, list):
+        parsed_cors_origins = cors_origins_value.split(",")
+
     return Settings(
         database_url=database_url,
         jwt_secret=jwt_secret,
         jwt_algorithm=os.getenv("JWT_ALGORITHM", "HS256"),
         access_token_expire_minutes=int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60")),
         cors_origins=[
-            origin.strip()
-            for origin in os.getenv(
-                "CORS_ORIGINS",
-                "http://localhost,http://127.0.0.1",
-            ).split(",")
-            if origin.strip()
+            origin.strip().rstrip("/")
+            for origin in parsed_cors_origins
+            if isinstance(origin, str) and origin.strip().rstrip("/")
         ],
     )
